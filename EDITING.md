@@ -9,7 +9,7 @@ Edit `data/site.json`.
 - `title` controls the browser-tab title.
 - `brandBefore`, `brandAccent`, and `brandAfter` control the top-left wordmark.
 - `brandUrl`, `logoPath`, and `logoAlt` control the ISC credit.
-- `footerText` and `sourcesLabel` control the footer.
+- `sourcesLabel` controls the footer link.
 
 Replace `assets/isc-logo.png` with another PNG using the same filename, or update `logoPath`.
 

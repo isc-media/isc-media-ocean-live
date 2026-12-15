@@ -10,7 +10,7 @@ const state = {
   site: null,
   filter: "all",
   query: "",
-  expanded: new Set(["rv-falkor-too"]),
+  expanded: new Set(),
   loadedPlayers: new Set(),
   deck: [],
   soundPlaying: false
@@ -66,8 +66,8 @@ function headerTemplate(counts) {
           ["video", "Video"]
         ].map(([value, label]) => `<button type="button" data-filter="${value}" class="filter-button ${state.filter === value ? "active" : ""}" aria-pressed="${state.filter === value}">${label}</button>`).join("")}
         <button type="button" class="filter-button sound-toggle ${state.soundPlaying ? "is-playing" : ""}" data-sound-toggle aria-pressed="${state.soundPlaying}" aria-label="${state.soundPlaying ? "Pause" : "Play"} ${escapeHtml(site.soundLabel)}">
-          <span class="sound-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>${escapeHtml(site.soundLabel)}</span>
+          <span class="sound-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
     </section>`;
@@ -177,7 +177,7 @@ function render({ preserveFocus = false } = {}) {
       </div>
       <div class="vessel-list">${visibleVessels.length ? visibleVessels.map(vesselTemplate).join("") : emptyTemplate()}</div>
     </main>
-    <footer><span>${escapeHtml(state.site.footerText)}</span><a href="./docs/sources.html">${escapeHtml(state.site.sourcesLabel)}</a></footer>
+    <footer><a href="./docs/sources.html">${escapeHtml(state.site.sourcesLabel)}</a></footer>
     ${deckTemplate()}
     <div class="toast" role="status" aria-live="polite"></div>`;
   bindEvents();
