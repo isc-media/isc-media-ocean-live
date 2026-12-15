@@ -3,6 +3,7 @@ import { filterVessels, getCounts } from "./state.js";
 import { icon } from "./icons.js";
 
 const root = document.querySelector("#app");
+let siteAudio = null;
 const state = {
   vessels: [],
   verifiedAt: "",
@@ -11,7 +12,8 @@ const state = {
   query: "",
   expanded: new Set(["rv-falkor-too"]),
   loadedPlayers: new Set(),
-  deck: []
+  deck: [],
+  soundPlaying: false
 };
 
 function escapeHtml(value = "") {
@@ -61,9 +63,12 @@ function headerTemplate(counts) {
           ["all", "All vessels"],
           ["live", "Live now"],
           ["scheduled", "Upcoming"],
-          ["video", "Video"],
-          ["audio", "Audio"]
+          ["video", "Video"]
         ].map(([value, label]) => `<button type="button" data-filter="${value}" class="filter-button ${state.filter === value ? "active" : ""}" aria-pressed="${state.filter === value}">${label}</button>`).join("")}
+        <button type="button" class="filter-button sound-toggle ${state.soundPlaying ? "is-playing" : ""}" data-sound-toggle aria-pressed="${state.soundPlaying}" aria-label="${state.soundPlaying ? "Pause" : "Play"} ${escapeHtml(site.soundLabel)}">
+          <span class="sound-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>${escapeHtml(site.soundLabel)}</span>
+        </button>
       </div>
     </section>`;
 }
@@ -217,6 +222,33 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
+function syncSoundControl() {
+  const button = document.querySelector("[data-sound-toggle]");
+  if (!button || !state.site) return;
+  button.classList.toggle("is-playing", state.soundPlaying);
+  button.setAttribute("aria-pressed", String(state.soundPlaying));
+  button.setAttribute("aria-label", `${state.soundPlaying ? "Pause" : "Play"} ${state.site.soundLabel}`);
+}
+
+function initializeSound() {
+  siteAudio = new Audio(new URL(state.site.soundPath, document.baseURI));
+  siteAudio.loop = true;
+  siteAudio.preload = "metadata";
+  siteAudio.addEventListener("play", () => {
+    state.soundPlaying = true;
+    syncSoundControl();
+  });
+  siteAudio.addEventListener("pause", () => {
+    state.soundPlaying = false;
+    syncSoundControl();
+  });
+  siteAudio.addEventListener("error", () => {
+    state.soundPlaying = false;
+    syncSoundControl();
+    showToast("Sound could not be loaded.");
+  });
+}
+
 function bindEvents() {
   document.querySelectorAll("[data-toggle-vessel]").forEach((button) => button.addEventListener("click", () => {
     const vesselId = button.dataset.toggleVessel;
@@ -229,6 +261,20 @@ function bindEvents() {
     state.filter = button.dataset.filter;
     render();
   }));
+
+  document.querySelector("[data-sound-toggle]")?.addEventListener("click", async () => {
+    if (!siteAudio) return;
+    if (!siteAudio.paused) {
+      siteAudio.pause();
+      return;
+    }
+    try {
+      await siteAudio.play();
+    } catch (error) {
+      showToast("Your browser blocked sound playback. Try again.");
+      console.error(error);
+    }
+  });
 
   document.querySelectorAll("[data-play]").forEach((button) => button.addEventListener("click", () => loadPlayer(button.dataset.play)));
 
@@ -288,6 +334,7 @@ async function init() {
     if (!siteResponse.ok) throw new Error(`Site configuration request failed with ${siteResponse.status}`);
     const data = expandDiscoveredBroadcasts(await registryResponse.json());
     state.site = await siteResponse.json();
+    initializeSound();
     state.vessels = data.vessels;
     state.verifiedAt = data.verifiedAt;
     document.title = state.site.title;

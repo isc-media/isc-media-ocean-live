@@ -8,6 +8,8 @@
   "brandLinkLabel": "A project by Inner Space Center",
   "logoPath": "./assets/isc-logo.png",
   "logoAlt": "Inner Space Center",
+  "soundLabel": "Sound",
+  "soundPath": "./assets/oceanlive-m1.mp3",
   "footerText": "Global ocean exploration",
   "sourcesLabel": "Sources & methods"
 }

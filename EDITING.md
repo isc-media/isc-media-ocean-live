@@ -13,6 +13,10 @@ Edit `data/site.json`.
 
 Replace `assets/isc-logo.png` with another PNG using the same filename, or update `logoPath`.
 
+## Change the looping site sound
+
+Replace `assets/oceanlive-m1.mp3` with another web-ready MP3 using the same filename, or update `soundPath` and `soundLabel` in `data/site.json`. The Sound control plays the file in a continuous loop until the visitor pauses it.
+
 ## Add or update vessels
 
 Edit `data/vessels.json`. Copy an existing vessel or stream record so the field structure remains consistent. Every vessel and stream needs a unique lowercase `id`.

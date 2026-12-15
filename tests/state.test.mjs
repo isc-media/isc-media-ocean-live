@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { filterVessels, getCounts } from "../src/state.js";
 
 const registry = JSON.parse(await readFile(new URL("../data/vessels.json", import.meta.url), "utf8"));
+const site = JSON.parse(await readFile(new URL("../data/site.json", import.meta.url), "utf8"));
 
 test("registry has stable and unique identifiers", () => {
   const vesselIds = registry.vessels.map((vessel) => vessel.id);
@@ -42,4 +43,12 @@ test("counts summarize verified sources", () => {
     scheduledVessels: 1,
     sources: 9
   });
+});
+
+test("site sound is configured as a local asset", async () => {
+  assert.equal(site.soundLabel, "Sound");
+  assert.match(site.soundPath, /^\.\/assets\/[\w.-]+\.mp3$/);
+  const soundUrl = new URL(`..\/${site.soundPath.replace(/^\.\//, "")}`, import.meta.url);
+  const sound = await readFile(soundUrl);
+  assert.ok(sound.byteLength > 1_000_000);
 });
