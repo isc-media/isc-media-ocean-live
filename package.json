@@ -1,0 +1,16 @@
+{
+  "name": "global-ocean-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "verify": "node --check server.mjs && node --check src/app.js && node --check src/providers.js && node --check scripts/build-static.mjs && node --check scripts/refresh-status.mjs && node --check scripts/lib/discovery.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

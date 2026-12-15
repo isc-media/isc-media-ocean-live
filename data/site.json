@@ -1,0 +1,13 @@
+{
+  "title": "Ocean / Live",
+  "description": "A verified directory of live ocean exploration broadcasts.",
+  "brandBefore": "OCEAN",
+  "brandAccent": "/",
+  "brandAfter": "LIVE",
+  "brandUrl": "https://innerspacecenter.org/",
+  "brandLinkLabel": "A project by Inner Space Center",
+  "logoPath": "./assets/isc-logo.png",
+  "logoAlt": "Inner Space Center",
+  "footerText": "Global ocean exploration",
+  "sourcesLabel": "Sources & methods"
+}

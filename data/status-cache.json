@@ -1,0 +1,79 @@
+{
+  "updatedAt": "2026-12-14T23:28:44.122Z",
+  "entries": {
+    "nuyina-forward-timelapse": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "status": "near-live",
+        "statusLabel": "Updated time-lapse",
+        "contentType": "video/mp4",
+        "lastModified": "Mon, 14 Dec 2026 23:15:02 GMT",
+        "etag": "\"6b207876-1cf062c\""
+      }
+    },
+    "nuyina-aft-timelapse": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "status": "near-live",
+        "statusLabel": "Updated time-lapse",
+        "contentType": "video/mp4",
+        "lastModified": "Mon, 14 Dec 2026 23:15:03 GMT",
+        "etag": "\"6b207877-2327980\""
+      }
+    },
+    "falkor-subbastian-live": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "skipped": true,
+        "reason": "YOUTUBE_API_KEY is not configured"
+      }
+    },
+    "nautilus-live": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "skipped": true,
+        "reason": "YOUTUBE_API_KEY is not configured"
+      }
+    },
+    "okeanos-public-live": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "skipped": true,
+        "reason": "YOUTUBE_API_KEY is not configured"
+      }
+    },
+    "chikyu-jamstec-live": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "skipped": true,
+        "reason": "YOUTUBE_API_KEY is not configured"
+      }
+    },
+    "investigator-ship-camera": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "status": "unavailable",
+        "reason": "Official page returned 403",
+        "broadcasts": []
+      }
+    },
+    "sda-live-webcam": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "status": "unavailable",
+        "statusLabel": "Stale for 257 hours",
+        "contentType": "image/jpeg",
+        "lastModified": "Fri, 04 Dec 2026 06:00:13 GMT"
+      }
+    },
+    "polarstern-panomax-camera": {
+      "checkedAt": "2026-12-14T23:28:44.122Z",
+      "result": {
+        "status": "unavailable",
+        "statusLabel": "Stale for 6029 hours",
+        "contentType": "image/jpeg",
+        "lastModified": "Tue, 07 Apr 2026 18:23:12 GMT"
+      }
+    }
+  }
+}

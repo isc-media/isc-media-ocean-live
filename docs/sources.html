@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sources &amp; methods · Ocean / Live</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .source-page{width:min(1080px,calc(100% - 32px));margin:40px auto 80px}.source-page>a{text-decoration:none;color:var(--aqua)}.source-page h1{font:500 42px var(--font-display);margin:28px 0 8px}.source-page>p{color:var(--muted);line-height:1.7}.source-summary{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.source-summary span{padding:7px 10px;border:1px solid var(--line);border-radius:5px;color:#afbec6;background:var(--ocean-800);font-size:11px}.source-table{width:100%;margin-top:20px;border-collapse:collapse;background:var(--ocean-800)}.source-table th,.source-table td{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top}.source-table th{color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}.source-table td{font-size:11px;line-height:1.6}.source-table a{color:var(--blue)}.source-page h2{margin-top:40px;font:500 25px var(--font-display)}.source-page ul{padding-left:18px;color:var(--muted);line-height:1.8}@media(max-width:720px){.source-table,.source-table tbody,.source-table tr,.source-table td{display:block}.source-table thead{display:none}.source-table tr{margin-bottom:10px}.source-table td{border-bottom:0}.source-table td:last-child{border-bottom:1px solid var(--line)}}
+  </style>
+</head>
+<body>
+  <main class="source-page">
+    <a href="../index.html">← Back to directory</a>
+    <h1>Sources &amp; methods</h1>
+    <p>The production registry was verified on December 14, 2026. Public playback records require an official vessel-attributed source. Near-live cameras, scheduled events, offline sources, and confirmed live broadcasts retain separate states.</p>
+    <div class="source-summary"><span>23 organizations investigated</span><span>32 vessels investigated</span><span>8 production vessels</span><span>9 verified sources</span><span>24 candidates retained</span></div>
+    <table class="source-table">
+      <thead><tr><th>Vessel</th><th>Official source</th><th>Current state</th><th>Integration</th></tr></thead>
+      <tbody>
+        <tr><td>RSV Nuyina<br />Australian Antarctic Program</td><td><a href="https://www.antarctica.gov.au/antarctic-operations/webcams/rsv-nuyina/">Forward and aft cameras</a></td><td>Two current rolling time-lapse videos</td><td>Native HTML5 MP4 with HTTP freshness checks</td></tr>
+        <tr><td>R/V Falkor (too)<br />Schmidt Ocean Institute</td><td><a href="https://schmidtocean.org/technology/live-from-rv-falkor/">ROV SuBastian</a></td><td>Next cruise begins December 20</td><td>YouTube embed and optional Data API discovery</td></tr>
+        <tr><td>E/V Nautilus<br />Ocean Exploration Trust</td><td><a href="https://nautiluslive.org/">Nautilus Live</a></td><td>2026 season complete</td><td>YouTube embed and optional Data API discovery</td></tr>
+        <tr><td>NOAA Ship Okeanos Explorer<br />NOAA Ocean Exploration</td><td><a href="https://oceanexplorer.noaa.gov/livestreams/">Official livestream status</a></td><td>In port</td><td>YouTube discovery supports multiple simultaneous events</td></tr>
+        <tr><td>D/V Chikyu<br />JAMSTEC</td><td><a href="https://www.jamstec.go.jp/j/pr/events/20261205/">Official ship broadcast</a></td><td>December 4 event ended</td><td>YouTube discovery with vessel-title validation</td></tr>
+        <tr><td>RV Investigator<br />CSIRO Marine National Facility</td><td><a href="https://www.csiro.au/en/about/facilities-collections/mnf/research-vessel-equipment-data/rv-investigator">Official 24/7 stream page</a></td><td>Official page reports unavailable</td><td>External fallback because no direct embeddable endpoint is published</td></tr>
+        <tr><td>RRS Sir David Attenborough<br />British Antarctic Survey</td><td><a href="https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/rrs-sir-david-attenborough/">Official webcam</a></td><td>Latest image stale</td><td>Refreshable JPEG with HTTP freshness checks</td></tr>
+        <tr><td>RV Polarstern<br />Alfred Wegener Institute</td><td><a href="https://awi.panomax.com/180">Official Panomax camera</a></td><td>Seasonal camera offline</td><td>Refreshable JPEG with HTTP freshness checks</td></tr>
+      </tbody>
+    </table>
+    <h2>Attribution and licensing</h2>
+    <ul>
+      <li>Vessel and organization names identify their respective owners.</li>
+      <li>Video and images remain hosted by the original publishers.</li>
+      <li>No third-party media is downloaded, proxied, or rebroadcast.</li>
+      <li>The Inner Space Center mark is supplied project branding and links to the official ISC website.</li>
+      <li>Source-specific attribution is stored in the registry.</li>
+      <li>YouTube embeds may process viewer data under YouTube’s privacy terms after playback begins.</li>
+    </ul>
+    <h2>Candidate policy</h2>
+    <p>Retired vessels, internal-only cameras, planned telepresence systems, location-only services, and institutional channels without stable vessel attribution remain outside the production directory. Their evidence is retained in the candidate registry for later review.</p>
+  </main>
+</body>
+</html>
